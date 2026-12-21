@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo – Réservation Nickel Chrome</title>
+<meta name="claude:search" content="Démo animée du parcours de réservation en ligne d'un service de nettoyage : choix de la prestation et de la surface, du créneau, des options, puis confirmation. Un curseur rejoue le parcours en boucle et on peut cliquer pour l'essayer soi-même. Maquette de widget de prise de rendez-vous en vert et jaune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0F7B52;--gd:#0A5A3C;--gl:#E3F1EA;--y:#F2C230;--yl:#FFF6D9;--ink:#121513;--mut:#5B625E;--line:#E4E2DC}
+*{box-sizing:border-box}
+html,body{margin:0;background:#F4F3EF;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink)}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.frame{width:880px;max-width:100%;background:#fff;border-radius:18px;box-shadow:0 30px 60px -30px rgba(18,21,19,.35);overflow:hidden;position:relative;border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#F7F6F2;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%}
+.url{margin-left:10px;flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12px;color:var(--mut);padding:5px 10px}
+.head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.tile{width:30px;height:30px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1;position:relative}
+.tile small{font-size:6px;position:absolute;top:3px;left:4px;font-weight:600}
+.badge{font-size:12px;font-weight:600;color:var(--gd);background:var(--gl);padding:5px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block}
+.body{display:grid;grid-template-columns:240px 1fr;min-height:430px}
+.side{background:#FBFAF7;border-right:1px solid var(--line);padding:20px}
+.side h4{margin:0 0 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.row{padding:10px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.row span{display:block;color:var(--mut);font-size:11px;margin-bottom:3px}
+.row b{font-weight:600;min-height:17px;display:block}
+.row b.empty{color:#B6BAB7;font-weight:400}
+.main{padding:22px 26px;display:flex;flex-direction:column}
+.steps{display:flex;gap:6px;margin-bottom:6px}
+.st{flex:1;height:5px;border-radius:9px;background:#ECEAE4;overflow:hidden}
+.st i{display:block;height:100%;background:var(--g);transition:width .35s}
+.slabels{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:18px}
+.slabels .on{color:var(--gd);font-weight:600}
+h3{margin:0 0 12px;font-size:19px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font:500 14px "DM Sans",sans-serif;cursor:pointer;color:var(--ink);transition:all .2s}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip:disabled{color:#B6BAB7;background:#F7F6F2;text-decoration:line-through;cursor:default}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.day{border:1.5px solid var(--line);border-radius:12px;padding:10px 0;text-align:center;font:500 13px "DM Sans";background:#fff;cursor:pointer}
+.day b{display:block;font-size:20px;font-weight:600}
+.day.on{background:var(--g);border-color:var(--g);color:#fff}
+.opt{display:flex;align-items:center;gap:10px;font-size:14px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.opt .box{width:18px;height:18px;border-radius:5px;border:1.5px solid #C9CCC9;display:flex;align-items:center;justify-content:center}
+.opt.on{border-color:var(--g);background:var(--gl)}
+.opt.on .box{background:var(--g);border-color:var(--g)}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:400 14px "DM Sans";resize:none;height:70px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+.back{background:none;border:0;color:var(--mut);font:500 14px "DM Sans";cursor:pointer}
+.next{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:600 14px "DM Sans";cursor:pointer}
+.next:disabled{opacity:.35;cursor:default}
+.ok{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;gap:10px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.ok p{margin:0;color:var(--mut);font-size:14px;max-width:360px;line-height:1.5}
+.ticket{margin-top:6px;background:var(--yl);border:1px solid #F0DE9C;border-radius:14px;padding:12px 18px;font-weight:600}
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;pointer-events:none;z-index:20;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.ring{position:absolute;width:40px;height:40px;border-radius:50%;border:2px solid var(--g);pointer-events:none;z-index:19;transform:translate(-50%,-50%)}
+.replay{position:absolute;right:14px;bottom:12px;z-index:30;font:600 12px "DM Sans";background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+.hint{position:absolute;left:14px;bottom:12px;z-index:30;font-size:12px;color:var(--mut)}
+@media (max-width:700px){.body{grid-template-columns:1fr}.side{display:none}}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:14px;left:16px;z-index:40;font:600 14px 'DM Sans',sans-serif;color:#121513;text-decoration:none;background:#fff;border:1px solid #E4E2DC;border-radius:999px;padding:9px 14px">← Retour au site</a>
+<div class="frame" id="frame">
+  <div class="bar"><span class="dot" style="background:#E8695B"></span><span class="dot" style="background:#F2C230"></span><span class="dot" style="background:#5CC27E"></span><span class="url">nickel-chrome.fr/reserver</span></div>
+  <div class="head">
+    <div class="logo">
+      <span class="tile" style="background:var(--g);color:#fff"><small>28</small>Ni</span>
+      <span class="tile" style="background:var(--y);color:var(--ink)"><small>24</small>Cr</span>
+      Nickel Chrome
+    </div>
+    <span class="badge"><i></i>Agenda synchronisé</span>
+  </div>
+  <div class="body">
+    <aside class="side" id="side"></aside>
+    <section class="main" id="main"></section>
+  </div>
+  <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#121513" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  <div class="ring" id="ring" style="display:none"></div>
+  <span class="hint" id="hint">Démo automatique · cliquez pour essayer vous‑même</span>
+  <button class="replay" id="replay" type="button">Rejouer la démo</button>
+</div>
+<script>
+const PRESTA=["Vitres & vitrines","Canapé, tapis, matelas","Nettoyage résidentiel","Bureaux"];
+const SURF=["– de 50 m²","50 à 100 m²","100 à 200 m²","+ de 200 m²"];
+const DAYS=[["Lun","11"],["Mar","12"],["Mer","13"],["Jeu","14"],["Ven","15"]];
+const TIMES=["09:00","10:30","14:00","16:00","17:30"];
+const TAKEN={"0-0":1,"1-1":1,"2-2":1,"3-0":1,"1-4":1};
+const OPTS=["Shampooinage canapé / tapis","Vitres intérieures","Produits écologiques"];
+const LABELS=["Prestation","Créneau","Détails","Confirmation"];
+const NOTE="Appartement 3 pièces, canapé d'angle à shampooiner.";
+function fresh(){return{step:0,presta:-1,surf:-1,day:-1,time:-1,opts:[],note:""}}
+let S=fresh();
+const $=id=>document.getElementById(id);
+function recap(){
+  const r=(k,v)=>`<div class="row"><span>${k}</span><b class="${v?'':'empty'}">${v||'—'}</b></div>`;
+  $("side").innerHTML=`<h4>Votre demande</h4>`+
+   r("Prestation",S.presta>=0?PRESTA[S.presta]:"")+r("Surface",S.surf>=0?SURF[S.surf]:"")+
+   r("Créneau",S.day>=0&&S.time>=0?`${DAYS[S.day][0]}. ${DAYS[S.day][1]} janv. · ${TIMES[S.time]}`:(S.day>=0?`${DAYS[S.day][0]}. ${DAYS[S.day][1]} janv.`:""))+
+   r("Options",S.opts.length?S.opts.length+" option"+(S.opts.length>1?"s":""):"");
+}
+let LASTK="";
+function render(force){
+  const key=JSON.stringify(S);if(!force&&key===LASTK)return;LASTK=key;
+  recap();
+  let h=`<div class="steps">${LABELS.map((l,i)=>`<div class="st"><i style="width:${i<S.step?100:i==S.step?55:0}%"></i></div>`).join("")}</div>
+  <div class="slabels">${LABELS.map((l,i)=>`<span class="${i<=S.step?'on':''}">${l}</span>`).join("")}</div>`;
+  if(S.step===0){
+    h+=`<h3>Quel type de prestation ?</h3><div class="chips">${PRESTA.map((p,i)=>`<button class="chip ${S.presta==i?'on':''}" data-t="p${i}" data-a="presta:${i}">${p}</button>`).join("")}</div>
+    <h3>Surface approximative</h3><div class="chips">${SURF.map((p,i)=>`<button class="chip ${S.surf==i?'on':''}" data-t="s${i}" data-a="surf:${i}">${p}</button>`).join("")}</div>
+    <div class="foot"><span></span><button class="next" data-t="n0" data-a="next" ${S.presta<0||S.surf<0?'disabled':''}>Suivant →</button></div>`;
+  }else if(S.step===1){
+    h+=`<h3>Choisissez votre créneau</h3><div class="days">${DAYS.map((d,i)=>`<button class="day ${S.day==i?'on':''}" data-t="d${i}" data-a="day:${i}">${d[0]}<b>${d[1]}</b>janv.</button>`).join("")}</div>
+    <div class="chips">${TIMES.map((t,i)=>{const tk=S.day>=0&&TAKEN[S.day+"-"+i];return`<button class="chip ${S.time==i?'on':''}" data-t="h${i}" data-a="time:${i}" ${tk||S.day<0?'disabled':''}>${t}</button>`}).join("")}</div>
+    <div class="foot"><button class="back" data-a="back">← Retour</button><button class="next" data-t="n1" data-a="next" ${S.time<0?'disabled':''}>Suivant →</button></div>`;
+  }else if(S.step===2){
+    h+=`<h3>Quelques détails</h3>${OPTS.map((o,i)=>`<div class="opt ${S.opts.includes(i)?'on':''}" data-t="o${i}" data-a="opt:${i}" role="checkbox" tabindex="0" aria-checked="${S.opts.includes(i)}"><span class="box">${S.opts.includes(i)?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg>':''}</span>${o}</div>`).join("")}
+    <textarea id="note" data-t="note" placeholder="Une demande particulière ?" aria-label="Une demande particulière">${S.note}</textarea>
+    <div class="foot"><button class="back" data-a="back">← Retour</button><button class="next" data-t="n2" data-a="next">Confirmer la réservation</button></div>`;
+  }else{
+    h+=`<div class="ok"><div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h3 style="margin:6px 0 0">Réservation confirmée</h3>
+    <div class="ticket">${PRESTA[S.presta]} · ${DAYS[S.day][0]}. ${DAYS[S.day][1]} janv. à ${TIMES[S.time]}</div>
+    <p>Le créneau est bloqué dans l'agenda. Vous recevez une confirmation par email, puis votre devis après validation, et un rappel la veille.</p></div>`;
+  }
+  $("main").innerHTML=h;
+}
+function act(a){
+  const [k,v]=a.split(":");const n=+v;
+  if(k==="presta")S.presta=n;else if(k==="surf")S.surf=n;else if(k==="day"){S.day=n;S.time=-1}else if(k==="time")S.time=n;
+  else if(k==="opt")S.opts=S.opts.includes(n)?S.opts.filter(x=>x!==n):[...S.opts,n];
+  else if(k==="next"){if(S.step<3)S.step++}else if(k==="back"){if(S.step>0)S.step--}
+}
+// scénario de démo
+const SC=[[1.4,"p2","presta:2"],[2.4,"s1","surf:1"],[3.4,"n0","next"],[4.8,"d1","day:1"],[5.9,"h2","time:2"],[6.9,"n1","next"],[8.1,"o0","opt:0"],[8.9,"o2","opt:2"],[9.4,"note",null,11.4],[12.0,"n2","next"]];
+const LOOP=16.5,START={x:640,y:470};
+let POS=[];
+function measure(){
+  const fr=$("frame").getBoundingClientRect();S=fresh();render();POS=[];
+  for(const a of SC){const el=document.querySelector(`[data-t="${a[1]}"]`);const r=el.getBoundingClientRect();
+    POS.push(a[1]==="note"?{x:r.left-fr.left+40,y:r.top-fr.top+30}:{x:r.left-fr.left+r.width/2,y:r.top-fr.top+r.height/2});
+    if(a[2]){act(a[2]);render();}}
+  S=fresh();render();
+}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function seek(t){
+  S=fresh();let prev=START;let cur=START;let ringT=-9,ringP=null;
+  SC.forEach((a,i)=>{
+    const p=POS[i],ta=a[0],m0=ta-.85,m1=ta-.12;
+    if(t>=m1)cur=p;else if(t>m0){const k=ease((t-m0)/(m1-m0));cur={x:prev.x+(p.x-prev.x)*k,y:prev.y+(p.y-prev.y)*k}}
+    if(t>=ta){
+      if(a[2])act(a[2]);
+      else{const k=Math.max(0,Math.min(1,(t-ta)/(a[3]-ta)));S.note=NOTE.slice(0,Math.round(NOTE.length*k))}
+      if(t-ta<.45){ringT=t-ta;ringP=p}
+    }
+    if(t>=m0)prev=p;
+  });
+  if(t>14.6){cur={x:cur.x+ (t-14.6)*30,y:cur.y+(t-14.6)*20}}
+  render();
+  const c=$("cursor");c.style.display="block";c.style.transform=`translate(${cur.x-4}px,${cur.y-2}px)`;
+  const r=$("ring");if(ringP){r.style.display="block";r.style.left=ringP.x+"px";r.style.top=ringP.y+"px";const k=ringT/.45;r.style.opacity=1-k;r.style.width=r.style.height=(16+40*k)+"px"}else r.style.display="none";
+}
+window.__seek=seek;window.__measure=measure;
+let auto=true,t0=null,raf=null;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+function loop(ts){if(!auto)return;if(t0===null)t0=ts;seek(((ts-t0)/1000)%LOOP);raf=requestAnimationFrame(loop)}
+function startAuto(){auto=true;t0=null;$("hint").style.display="";if(reduce.matches){seek(12.5);return}cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function stopAuto(){if(!auto)return;auto=false;cancelAnimationFrame(raf);$("cursor").style.display="none";$("ring").style.display="none";$("hint").style.display="none";S=fresh();render()}
+$("main").addEventListener("click",e=>{
+  if(auto){stopAuto();return}
+  const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+  if(S.step===2){const n=$("note");if(n)S.note=n.value}
+  act(b.dataset.a);render(true);
+});
+$("main").addEventListener("input",e=>{if(e.target.id==="note")S.note=e.target.value});
+$("side").addEventListener("click",()=>{if(auto)stopAuto()});
+$("replay").addEventListener("click",startAuto);
+reduce.addEventListener("change",()=>{if(auto)startAuto()});
+function boot(){measure();if(!/record/.test(location.search))startAuto();}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(boot);
+</script>
+</body>
+</html>

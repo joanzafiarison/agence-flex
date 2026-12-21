@@ -1,0 +1,236 @@
+{
+  "etudesDeCas": [
+    {
+      "id": "nickel-chrome",
+      "numero": "01",
+      "publie": true,
+      "etiquette": "Nettoyage à domicile · Démo live",
+      "onglet": "Réservation en ligne",
+      "accueil": {
+        "titre": "Nickel Chrome : la réservation qui remplit l’agenda toute seule",
+        "intro": "Nettoyage à domicile : au lieu de rappeler chaque prospect pour caler un créneau, le client choisit sa prestation, sa surface et son horaire en 4 étapes.",
+        "points": [
+          {
+            "fonctionnalite": "Créneaux synchronisés avec l’agenda",
+            "benefice": "plus de double réservation"
+          },
+          {
+            "fonctionnalite": "Demande qualifiée dès le départ",
+            "benefice": "un devis juste, préparé plus vite"
+          },
+          {
+            "fonctionnalite": "Confirmation et rappel la veille",
+            "benefice": "moins de rendez‑vous oubliés"
+          }
+        ]
+      },
+      "etude": {
+        "titre": "Nickel Chrome : moins de téléphone, plus de prestations",
+        "metier": "Nettoyage de vitres, vitrines, canapés, tapis et matelas, pour particuliers et professionnels à Nice.",
+        "probleme": "Les demandes arrivent par Facebook et par téléphone. Pour chaque client, il faut plusieurs échanges pour connaître la prestation, la surface et trouver un créneau, souvent le soir après les interventions.",
+        "fonctionnalites": [
+          {
+            "titre": "Assistant de réservation en 4 étapes",
+            "pourLeMetier": "Le client précise prestation, surface et options, comme il le ferait au téléphone.",
+            "benefice": "Un devis juste dès la première demande."
+          },
+          {
+            "titre": "Agenda synchronisé",
+            "pourLeMetier": "Seuls les créneaux réellement libres sont proposés.",
+            "benefice": "Zéro double réservation, zéro appel pour caler un horaire."
+          },
+          {
+            "titre": "Devis préparé depuis la réservation",
+            "pourLeMetier": "La demande arrive dans le CRM, est validée puis envoyée par email.",
+            "benefice": "Un devis envoyé plus vite, sans ressaisie."
+          },
+          {
+            "titre": "Confirmation et rappel la veille",
+            "pourLeMetier": "Le client reçoit un email de confirmation, puis un rappel.",
+            "benefice": "Moins de rendez‑vous oubliés ou annulés au dernier moment."
+          }
+        ],
+        "objectif": "Transformer les visiteurs du site et de l’annonce Facebook en rendez‑vous confirmés, sans intervention manuelle."
+      },
+      "visuel": "img/reservation-nickel-chrome.gif",
+      "lienDemo": "demo-reservation.html",
+      "fond": "img/paint-1.jpg",
+      "couleur": "#0F7B52",
+      "couleurTexte": "#ffffff"
+    },
+    {
+      "id": "ecommerce-sports-combat",
+      "numero": "02",
+      "publie": false,
+      "etiquette": "E‑commerce · Démo",
+      "onglet": "E‑commerce",
+      "accueil": {
+        "titre": "Sports de combat : une boutique qui vend pendant l’entraînement",
+        "intro": "Gants, protections, tenues : une boutique axée design, pensée pour que le pratiquant trouve sa taille et commande sans hésiter.",
+        "points": [
+          {
+            "fonctionnalite": "Fiches produits par taille et coloris",
+            "benefice": "moins d’erreurs et de retours"
+          },
+          {
+            "fonctionnalite": "Paiement sécurisé en ligne",
+            "benefice": "des ventes même boutique fermée"
+          },
+          {
+            "fonctionnalite": "Expéditions et suivi de colis intégrés",
+            "benefice": "moins de « où est ma commande ? »"
+          }
+        ]
+      },
+      "etude": {
+        "titre": "Sports de combat : une boutique qui vend pendant l’entraînement",
+        "metier": "Vente d’équipement pour pratiquants de boxe, MMA et arts martiaux : gants, protections, tenues.",
+        "probleme": "Les clients hésitent sur les tailles, les ventes se font surtout en direct, et préparer les envois prend du temps sur chaque commande.",
+        "fonctionnalites": [
+          {
+            "titre": "Fiches produits par taille et coloris",
+            "pourLeMetier": "Guide des tailles et visuels clairs sur chaque article.",
+            "benefice": "Moins d’erreurs de commande et de retours."
+          },
+          {
+            "titre": "Paiement sécurisé en ligne",
+            "pourLeMetier": "Carte bancaire acceptée à toute heure.",
+            "benefice": "Des ventes même quand la salle est fermée."
+          },
+          {
+            "titre": "Expéditions intégrées",
+            "pourLeMetier": "Étiquettes et suivi de colis générés depuis la commande.",
+            "benefice": "Envoi en quelques clics, client informé automatiquement."
+          },
+          {
+            "titre": "Back‑office produits et stocks",
+            "pourLeMetier": "Ajouter un article ou changer un prix sans développeur.",
+            "benefice": "Une boutique toujours à jour, en autonomie."
+          }
+        ],
+        "objectif": "Une boutique au design soigné qui inspire confiance et vend en continu."
+      },
+      "visuel": null,
+      "lienDemo": null,
+      "fond": "img/paint-ecommerce.jpg",
+      "couleur": "#121513",
+      "couleurTexte": "#D9C08A"
+    },
+    {
+      "id": "vitrines-artisans",
+      "numero": "03",
+      "publie": false,
+      "etiquette": "Artisans du bâtiment · Démo",
+      "onglet": "Vitrines artisans",
+      "accueil": {
+        "titre": "Plombiers, chauffagistes, gros œuvre : être appelé avant le concurrent",
+        "intro": "Trois vitrines prêtes à personnaliser pour les artisans du bâtiment, avec une prise de rendez‑vous adaptée à chaque métier.",
+        "points": [
+          {
+            "fonctionnalite": "Logo, couleurs et textes de l’artisan",
+            "benefice": "un site à son image, en ligne rapidement"
+          },
+          {
+            "fonctionnalite": "Réservation dépannage ou visite de chantier",
+            "benefice": "des demandes triées par urgence"
+          },
+          {
+            "fonctionnalite": "Fiche Google optimisée",
+            "benefice": "plus d’appels des clients du secteur"
+          }
+        ]
+      },
+      "etude": {
+        "titre": "Plomberie, chauffage, gros œuvre : être appelé avant le concurrent",
+        "metier": "Plombiers, chauffagistes et maçons qui travaillent seuls ou en petite équipe.",
+        "probleme": "Sur un chantier, impossible de répondre au téléphone : les appels manqués partent chez un concurrent, et les devis envoyés restent souvent sans réponse.",
+        "fonctionnalites": [
+          {
+            "titre": "Vitrine personnalisée",
+            "pourLeMetier": "Logo, couleurs et textes de l’artisan appliqués à une base éprouvée.",
+            "benefice": "En ligne rapidement, avec un budget maîtrisé."
+          },
+          {
+            "titre": "Réservation adaptée au métier",
+            "pourLeMetier": "Dépannage urgent ou visite de chantier, chacun son parcours.",
+            "benefice": "Des demandes triées par urgence."
+          },
+          {
+            "titre": "Demande de devis détaillée",
+            "pourLeMetier": "Le client décrit son besoin avant le premier appel.",
+            "benefice": "Moins d’allers‑retours, un chiffrage plus rapide."
+          },
+          {
+            "titre": "Relance des devis non signés",
+            "pourLeMetier": "Un rappel part automatiquement après quelques jours.",
+            "benefice": "Plus de chantiers signés, sans y penser."
+          }
+        ],
+        "objectif": "Ne plus perdre de clients pendant les heures de chantier."
+      },
+      "visuel": null,
+      "lienDemo": null,
+      "fond": "img/paint-artisans.jpg",
+      "couleur": "#14284F",
+      "couleurTexte": "#ffffff"
+    },
+    {
+      "id": "automatisations",
+      "numero": "04",
+      "publie": false,
+      "etiquette": "Commerces et artisans · Automatisations",
+      "onglet": "Automatisations",
+      "accueil": {
+        "titre": "Automatisations : le secrétariat qui ne dort jamais",
+        "intro": "Pour les commerces et artisans débordés : les tâches répétitives tournent seules, l’humain garde la relation client.",
+        "points": [
+          {
+            "fonctionnalite": "Tri du répondeur et des emails",
+            "benefice": "chaque demande arrive au bon endroit"
+          },
+          {
+            "fonctionnalite": "Relances des devis et factures",
+            "benefice": "des devis signés et une trésorerie plus saine"
+          },
+          {
+            "fonctionnalite": "Demande d’avis après chaque prestation",
+            "benefice": "une note Google qui grimpe"
+          }
+        ]
+      },
+      "etude": {
+        "titre": "Automatisations : le secrétariat qui ne dort jamais",
+        "metier": "Commerces, restaurants et artisans qui gèrent seuls la relation client.",
+        "probleme": "Répondeur plein, emails en vrac, devis et factures à relancer, avis jamais demandés : le temps administratif déborde sur le métier.",
+        "fonctionnalites": [
+          {
+            "titre": "Tri du répondeur",
+            "pourLeMetier": "Appels et SMS transformés en demandes classées.",
+            "benefice": "Aucune demande perdue."
+          },
+          {
+            "titre": "Chatbot sur le site",
+            "pourLeMetier": "Réponses aux questions fréquentes, à toute heure.",
+            "benefice": "Moins d’appels répétitifs."
+          },
+          {
+            "titre": "Relances devis et factures",
+            "pourLeMetier": "Rappels programmés aux bons moments.",
+            "benefice": "Des devis signés et une trésorerie plus saine."
+          },
+          {
+            "titre": "Demande d’avis automatique",
+            "pourLeMetier": "Un message après chaque prestation.",
+            "benefice": "Une note Google qui grimpe."
+          }
+        ],
+        "objectif": "Rendre des heures chaque semaine au commerçant ou à l’artisan."
+      },
+      "visuel": null,
+      "lienDemo": null,
+      "fond": "img/paint-automatisations.jpg",
+      "couleur": "#C2410C",
+      "couleurTexte": "#ffffff"
+    }
+  ]
+}
