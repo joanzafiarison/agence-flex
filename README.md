@@ -1,4 +1,4 @@
-# Agence Flex — site agence
+# Agence Zébu — site agence
 
 Site statique (HTML/CSS/JS, sans build) issu du design « Site agence web – refonte ».
 
@@ -29,11 +29,10 @@ utilisent Netlify Forms (activer « Form detection » dans le projet).
 - `BREVO_API_KEY` : clé API Brevo (SMTP & API › API Keys)
 - `MAIL_FROM` : adresse expéditrice validée dans Brevo (Senders)
 - `MAIL_TO` : boîte qui reçoit les demandes
-- `MAIL_FROM_NAME` (facultatif) : nom affiché, « Agence Flex » par défaut
+- `MAIL_FROM_NAME` (facultatif) : nom affiché, « Agence Zébu » par défaut
 
 Les envois apparaissent aussi dans Netlify › Forms. Les erreurs d'envoi sont dans les logs de la fonction.
 
 ## À compléter
-- `[VOTRE EMAIL]` / `mailto:contact@exemple.fr`
 - Résultat chiffré de l'étude de cas Nickel Chrome
 - Jours proposés dans « Réserver un appel » (index.html)

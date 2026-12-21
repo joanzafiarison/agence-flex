@@ -5,7 +5,7 @@
 //   BREVO_API_KEY   clé API Brevo (SMTP & API › API Keys)
 //   MAIL_FROM       expéditeur validé dans Brevo (ex. contact@agence-flex.fr)
 //   MAIL_TO         boîte qui reçoit les demandes
-//   MAIL_FROM_NAME  (optionnel) nom affiché, « Agence Flex » par défaut
+//   MAIL_FROM_NAME  (optionnel) nom affiché, « Agence Zébu » par défaut
 
 const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
 const PHONE = "07 82 04 85 52";
@@ -28,10 +28,10 @@ function layout(title, body) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:16px;overflow:hidden">
 <tr><td style="background:#0F7B52;height:6px;font-size:0;line-height:0">&nbsp;</td></tr>
-<tr><td style="padding:28px 28px 8px"><p style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#0F7B52;font-weight:bold">Agence Flex</p>
+<tr><td style="padding:28px 28px 8px"><p style="margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#0F7B52;font-weight:bold">Agence Zébu</p>
 <h1 style="margin:8px 0 0;font-size:22px;line-height:1.3;font-weight:normal">${title}</h1></td></tr>
 <tr><td style="padding:12px 28px 28px;font-size:15px;line-height:1.6">${body}</td></tr>
-<tr><td style="padding:16px 28px;border-top:1px solid #ECEAE4;font-size:13px;color:#6B716D">Agence Flex · Agence web à Nice · ${PHONE}</td></tr>
+<tr><td style="padding:16px 28px;border-top:1px solid #ECEAE4;font-size:13px;color:#6B716D">Agence Zébu · Agence web à Nice · ${PHONE}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
@@ -58,7 +58,7 @@ async function sendMail({ to, replyTo, subject, html, text }) {
     method: "POST",
     headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({
-      sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || "Agence Flex" },
+      sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || "Agence Zébu" },
       to,
       ...(replyTo ? { replyTo } : {}),
       subject,
@@ -125,7 +125,7 @@ exports.handler = async (event) => {
       await sendMail({
         to: [{ email: clientEmail, name: data.nom || clientEmail }],
         replyTo: { email: process.env.MAIL_TO },
-        subject: isCall ? `Votre appel avec Agence Flex : ${data.jour} à ${data.heure}` : "Agence Flex a bien reçu votre demande",
+        subject: isCall ? `Votre appel avec Agence Zébu : ${data.jour} à ${data.heure}` : "Agence Zébu a bien reçu votre demande",
         html: layout(isCall ? "Votre appel est réservé" : "Demande bien reçue", body),
         text: isCall
           ? `C’est noté : je vous appelle ${data.jour} à ${data.heure} au ${data.telephone}. Un empêchement ? Répondez à cet email ou appelez le ${PHONE}.`
