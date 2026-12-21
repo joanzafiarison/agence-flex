@@ -12,11 +12,26 @@ Site statique (HTML/CSS/JS, sans build) issu du design « Site agence web – re
 - `js/main.js` — effet d'eau, onglets, choix d'offre, créneaux, envoi des formulaires
 - `img/` — logo, GIF de la démo, fonds peinture
 - `data/etudes-de-cas.json` — les 4 études de cas (textes accueil + page, couleurs, visuels) ; `publie: true` = affichée
+- `netlify/functions/submission-created.js` — envoi des emails des formulaires (Brevo)
+- `netlify.toml` — configuration Netlify
 - `components/OngletsProjets.jsx` — barre d'onglets numérotée (React), retirée du site pour l'instant, à brancher sur le JSON
 
 ## Mise en ligne (Netlify)
 Glisser le dossier sur Netlify ou le pousser sur GitHub. Les formulaires `contact` et `rappel`
 utilisent Netlify Forms (activer « Form detection » dans le projet).
+
+## Envoi des emails (formulaires)
+À chaque envoi d'un formulaire, Netlify déclenche `netlify/functions/submission-created.js`, qui envoie via Brevo :
+1. la demande à l'agence (réponse directe au client possible si il a laissé son email) ;
+2. un email de confirmation au client s'il a renseigné son email.
+
+À configurer dans Netlify › Project configuration › Environment variables :
+- `BREVO_API_KEY` : clé API Brevo (SMTP & API › API Keys)
+- `MAIL_FROM` : adresse expéditrice validée dans Brevo (Senders)
+- `MAIL_TO` : boîte qui reçoit les demandes
+- `MAIL_FROM_NAME` (facultatif) : nom affiché, « Agence Flex » par défaut
+
+Les envois apparaissent aussi dans Netlify › Forms. Les erreurs d'envoi sont dans les logs de la fonction.
 
 ## À compléter
 - `[VOTRE EMAIL]` / `mailto:contact@exemple.fr`
