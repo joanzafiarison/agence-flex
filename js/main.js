@@ -3,6 +3,19 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* Menu mobile */
+  const burger = $('.burger'), menu = $('#menu');
+  if (burger && menu) {
+    const setOpen = (o) => { menu.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); };
+    burger.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+    $$('a', menu).forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+
+  /* Vidéos de démo : à l'arrêt si l'utilisateur limite les animations */
+  const vids = $$('video[autoplay]');
+  const syncVideos = () => vids.forEach((v) => { if (reduce.matches) { v.pause(); v.removeAttribute('autoplay'); } else { v.play().catch(() => {}); } });
+  syncVideos(); reduce.addEventListener && reduce.addEventListener('change', syncVideos);
+
   /* Apparitions au scroll : CSS animation-timeline si dispo, sinon IntersectionObserver */
   if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js-io');

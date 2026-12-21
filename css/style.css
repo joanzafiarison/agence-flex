@@ -31,4 +31,11 @@ a{color:#0F7B52}a:hover{color:#0A5A3C}
 .pill:disabled{color:#B6BAB7;background:#F7F6F2;text-decoration:line-through;cursor:default}
 input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #0F7B52;outline-offset:2px}
 [hidden]{display:none!important}
-@media (max-width:640px){header nav{display:none!important}}
+.burger{display:none;width:44px;height:44px;border:1px solid #E4E2DC;border-radius:12px;background:#fff;align-items:center;justify-content:center;cursor:pointer;margin-left:auto}
+@media (max-width:640px){.burger{display:inline-flex}header nav{display:none!important}header nav.open{display:flex!important;flex-direction:column;gap:14px!important;flex-basis:100%;padding:6px 0 10px;font-size:17px!important}}
+
+.pt1{background-image:url(../img/paint-1.jpg);background-image:image-set(url(../img/paint-1.webp) type("image/webp"),url(../img/paint-1.jpg) type("image/jpeg"))}
+.pt2{background-image:url(../img/paint-ecommerce.jpg);background-image:image-set(url(../img/paint-ecommerce.webp) type("image/webp"),url(../img/paint-ecommerce.jpg) type("image/jpeg"))}
+.pt3{background-image:url(../img/paint-artisans.jpg);background-image:image-set(url(../img/paint-artisans.webp) type("image/webp"),url(../img/paint-artisans.jpg) type("image/jpeg"))}
+.pt4{background-image:url(../img/paint-automatisations.jpg);background-image:image-set(url(../img/paint-automatisations.webp) type("image/webp"),url(../img/paint-automatisations.jpg) type("image/jpeg"))}
+video{max-width:100%}

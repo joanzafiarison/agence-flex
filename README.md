@@ -10,11 +10,18 @@ Site statique (HTML/CSS/JS, sans build) issu du design « Site agence web – re
 ## Fichiers
 - `css/style.css` — styles partagés (animations d'apparition, fonds peints)
 - `js/main.js` — effet d'eau, onglets, choix d'offre, créneaux, envoi des formulaires
-- `img/` — logo, GIF de la démo, fonds peinture
+- `img/` — logo, vidéo de la démo (MP4), fonds peinture (WebP + JPG), image de partage, icônes
 - `data/etudes-de-cas.json` — les 4 études de cas (textes accueil + page, couleurs, visuels) ; `publie: true` = affichée
 - `netlify/functions/submission-created.js` — envoi des emails des formulaires (Brevo)
 - `netlify.toml` — configuration Netlify
 - `components/OngletsProjets.jsx` — barre d'onglets numérotée (React), retirée du site pour l'instant, à brancher sur le JSON
+
+## SEO
+- Domaine : https://agence-zebu.fr (balises canonical, Open Graph, sitemap)
+- `robots.txt`, `sitemap.xml` (à soumettre dans Google Search Console)
+- Données structurées `ProfessionalService` dans `index.html`
+- Aperçu de partage : `img/og-image.jpg` (1200×630) ; icônes : `favicon.ico`, `apple-touch-icon.png`
+- `demo-reservation.html` est en `noindex`
 
 ## Mise en ligne (Netlify)
 Glisser le dossier sur Netlify ou le pousser sur GitHub. Les formulaires `contact` et `rappel`

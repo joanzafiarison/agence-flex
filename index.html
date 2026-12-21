@@ -5,8 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agence Zébu – Agence web à Nice</title>
 <meta name="claude:search" content="Site vitrine d'une agence web à Nice : accroche animée, démo live d'une réservation en ligne, un projet en vedette, quatre bénéfices, offres sans prix, process en trois étapes et formulaire de contact ou de réservation d'appel. Design blanc avec touches de peinture rouge et verte.">
-<meta name="description" content="Studio web à Nice : sites clairs, réservation en ligne, automatisations et e-commerce pour commerces et artisans.">
+<meta name="description" content="Agence web à Nice : sites clairs et rapides, réservation en ligne, automatisations et e-commerce pour artisans et commerçants.">
+<link rel="canonical" href="https://agence-zebu.fr/">
+<meta name="theme-color" content="#0F7B52">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Agence Zébu">
+<meta property="og:title" content="Agence Zébu – Agence web à Nice">
+<meta property="og:description" content="Agence web à Nice : sites clairs et rapides, réservation en ligne, automatisations et e-commerce pour artisans et commerçants.">
+<meta property="og:url" content="https://agence-zebu.fr/">
+<meta property="og:image" content="https://agence-zebu.fr/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Agence Zébu : zébu dessiné sur les couleurs du drapeau malgache">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agence Zébu – Agence web à Nice">
+<meta name="twitter:description" content="Agence web à Nice : sites clairs et rapides, réservation en ligne, automatisations et e-commerce pour artisans et commerçants.">
+<meta name="twitter:image" content="https://agence-zebu.fr/img/og-image.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Agence Zébu",
+  "description": "Création de sites internet et automatisations basé à Nice.",
+  "url": "https://agence-zebu.fr/",
+  "logo": "https://agence-zebu.fr/img/icon-192.png",
+  "image": "https://agence-zebu.fr/img/og-image.jpg",
+  "telephone": "+33 7 82 04 85 52",
+  "email": "joanzafdev@gmail.com",
+  "areaServed": {
+    "@type": "City",
+    "name": "Nice"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Nice",
+    "postalCode": "06000",
+    "addressCountry": "FR"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -23,10 +66,11 @@
 <header style="position: sticky; top: 0; z-index: 50; padding: 14px 20px 0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 10px 14px 10px 22px; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border: 1px solid #ECEAE4; border-radius: 22px; box-shadow: 0 14px 34px -22px rgba(18,21,19,.45); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #121513">
-<img src="img/logo-zebu.png" alt="Agence Zébu" width="66" height="44" style="display: block; width: 66px; height: 44px; object-fit: contain">
+<img src="img/logo-zebu.png" alt="Agence Zébu, agence web à Nice" width="66" height="44" style="display: block; width: 66px; height: 44px; object-fit: contain">
 <span style="font-family: Outfit, sans-serif; font-size: 21px; font-weight: 500; letter-spacing: -0.01em">Agence <span style="color: #0F7B52">Zébu</span></span>
 </a>
-<nav aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500">
+<button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121513" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+<nav id="menu" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500">
 <a class="navl" href="#projets">Projets</a>
 <a class="navl" href="etudes-de-cas.html">Études de cas</a>
 <a class="navl" href="#offres">Offres</a>
@@ -46,8 +90,7 @@
 <div id="hero-zone" style="position: relative; overflow: hidden; min-height: 720px; display: flex; align-items: center">
 <div id="ripple" aria-hidden="true" style="position: absolute; left: -400px; top: -400px; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; opacity: 0; transform: translate(-50%,-50%) scale(.6); background: repeating-radial-gradient(circle, rgba(15,123,82,0) 0 26px, rgba(15,123,82,.16) 27px 28px, rgba(15,123,82,0) 29px 52px), radial-gradient(circle, rgba(15,123,82,.08), rgba(15,123,82,0) 65%)"></div>
 <div style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; padding: 110px 28px 70px">
-<p class="rd" style="margin: 0 0 28px; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #0F7B52">Agence web · Nice</p>
-<h1 id="hero-title" class="rd" style="margin: 0; max-width: 1080px; font-family: Outfit, sans-serif; font-weight: 300; font-size: clamp(44px, 6.6vw, 100px); line-height: 1.02; letter-spacing: -0.035em;  cursor: default">Un site clair qui vous aide à faire des <span style="position: relative; display: inline-block; font-weight: 500">ventes<svg viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -4%; bottom: -0.08em; width: 108%; height: 0.32em; z-index: -1"><path d="M3 17C55 6 150 2 297 9c-40 5-120 9-190 13-40 2-80 4-104 3z" fill="#D8402B"></path><circle cx="291" cy="22" r="3" fill="#D8402B"></circle></svg></span>, pour vous concentrer sur <span style="font-weight: 500; color: #0F7B52">l’essentiel.</span></h1>
+<h1 id="hero-title" class="rd" style="margin: 0; max-width: 1080px; font-family: Outfit, sans-serif; font-weight: 300; font-size: clamp(44px, 6.6vw, 100px); line-height: 1.02; letter-spacing: -0.035em;  cursor: default"><span style="display: block; margin: 0 0 28px; line-height: 1.4; font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #0F7B52">Agence Zébu · Agence web à Nice</span>Un site clair qui vous aide à faire des <span style="position: relative; display: inline-block; font-weight: 500">ventes<svg viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -4%; bottom: -0.08em; width: 108%; height: 0.32em; z-index: -1"><path d="M3 17C55 6 150 2 297 9c-40 5-120 9-190 13-40 2-80 4-104 3z" fill="#D8402B"></path><circle cx="291" cy="22" r="3" fill="#D8402B"></circle></svg></span>, pour vous concentrer sur <span style="font-weight: 500; color: #0F7B52">l’essentiel.</span></h1>
 <div class="rl" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px">
 <p style="margin: 0; max-width: 470px; font-size: 18px; line-height: 1.6; color: #4A504C">Sites vitrines, réservation en ligne, automatisations et e‑commerce pour les commerces et artisans qui veulent plus de clients, sans y passer leurs soirées.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -61,7 +104,7 @@
 <div class="rd" style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto -150px; padding: 0 28px">
 <div class="pt1" style="border-radius: 32px; padding: clamp(18px, 4vw, 56px) clamp(14px, 4vw, 56px) clamp(22px, 3vw, 36px); display: flex; flex-direction: column; align-items: center; gap: 18px; box-shadow: 0 40px 80px -50px rgba(18,21,19,.6)">
 <span style="background: #fff; color: #121513; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D8402B; display: inline-block"></span>Démo live · Réservation Nickel Chrome</span>
-<img src="img/reservation-nickel-chrome.gif" alt="Démo du parcours de réservation Nickel Chrome : prestation, créneau, détails, confirmation" style="width: 100%; max-width: 900px; display: block; border-radius: 18px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.6)">
+<video src="img/reservation-nickel-chrome.mp4" poster="img/reservation-poster.jpg" width="880" height="540" autoplay muted loop playsinline preload="metadata" aria-label="Démo du parcours de réservation Nickel Chrome : prestation, créneau, détails, confirmation" style="width: 100%; max-width: 900px; display: block; border-radius: 18px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.6); height: auto"></video>
 <a class="btn" href="demo-reservation.html" style="background: #121513; color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 15px">Tester la démo en live →</a>
 </div>
 </div>
@@ -97,7 +140,7 @@
 </div>
 </div>
 <div class="pt1 rr" style="flex: 1.2 1 440px; border-radius: 26px; padding: clamp(18px, 3vw, 40px)">
-<img src="img/reservation-nickel-chrome.gif" alt="Démo du parcours de réservation Nickel Chrome : prestation, créneau, détails, confirmation" style="width: 100%; display: block; border-radius: 16px; box-shadow: 0 24px 50px -24px rgba(0,0,0,.55)">
+<video src="img/reservation-nickel-chrome.mp4" poster="img/reservation-poster.jpg" width="880" height="540" autoplay muted loop playsinline preload="metadata" aria-label="Démo du parcours de réservation Nickel Chrome : prestation, créneau, détails, confirmation" style="width: 100%; display: block; border-radius: 16px; box-shadow: 0 24px 50px -24px rgba(0,0,0,.55); height: auto"></video>
 </div>
 </div>
 
