@@ -94,22 +94,42 @@
     $('#heure').value = b.dataset.time; updateSlot();
   }));
 
+  /* Pop-up de confirmation */
+  const dlg = $('#form-dialog');
+  const popup = (ok, title, text) => {
+    if (!dlg || typeof dlg.showModal !== 'function') { alert(title + '\n' + text); return; }
+    dlg.classList.toggle('is-error', !ok);
+    $('#fd-title').textContent = title;
+    $('#fd-text').textContent = text;
+    dlg.showModal();
+    $('#fd-close').focus();
+  };
+  if (dlg) {
+    $('#fd-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+
   /* Envoi des formulaires (Netlify Forms, sans rechargement) */
   $$('form[data-netlify]').forEach((f) => f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const status = $('.form-status', f);
+    const btn = $('button[type=submit]', f);
+    status.textContent = '';
     if (f.name === 'rappel' && !$('#heure').value) { status.textContent = 'Choisissez un créneau avant de réserver.'; status.style.color = '#B8321F'; return; }
-    status.style.color = '#0A5A3C'; status.textContent = 'Envoi…';
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.innerHTML; btn.textContent = 'Envoi…'; }
     try {
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
       if (!r.ok) throw new Error(r.status);
-      status.textContent = f.name === 'rappel'
-        ? `C’est noté : appel ${$('#jour').value} à ${$('#heure').value}. Je vous appelle à l’heure dite.`
-        : 'Merci ! Votre demande est bien partie, je vous recontacte rapidement.';
-      f.reset(); pickOffer('Medium'); updateSlot();
+      if (f.name === 'rappel') {
+        popup(true, 'Appel réservé', `C’est noté : je vous appelle ${$('#jour').value} à ${$('#heure').value}.`);
+      } else {
+        popup(true, 'Demande envoyée', 'Merci ! Votre demande est bien partie, je vous recontacte rapidement.');
+      }
+      f.reset(); pickOffer('Medium'); $$('[data-time]').forEach((x) => x.setAttribute('aria-pressed', 'false')); updateSlot();
     } catch (err) {
-      status.style.color = '#B8321F';
-      status.textContent = 'L’envoi n’a pas abouti. Appelez‑moi directement au 07 82 04 85 52.';
+      popup(false, 'Envoi impossible', 'L’envoi n’a pas abouti. Appelez‑moi directement au 07 82 04 85 52.');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = btn.dataset.label; }
     }
   }));
 })();

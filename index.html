@@ -278,7 +278,7 @@
 <button type="button" role="tab" class="ctab" id="ctab-call" aria-controls="pane-call" aria-selected="false" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; font: 600 15px Inter, sans-serif; cursor: pointer">Réserver un appel</button>
 </div>
 
-<form id="pane-msg" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" role="tabpanel" aria-labelledby="ctab-msg" style="display: flex; flex-direction: column; gap: 18px">
+<form id="pane-msg" name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field" role="tabpanel" aria-labelledby="ctab-msg" style="display: flex; flex-direction: column; gap: 18px">
 <input type="hidden" name="form-name" value="contact">
 <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
 <input type="hidden" name="offre" id="offre" value="Medium">
@@ -297,7 +297,7 @@
 <p role="status" class="form-status" style="margin: 0; font-size: 15px; font-weight: 500; color: #0A5A3C"></p>
 </form>
 
-<form id="pane-call" name="rappel" method="POST" data-netlify="true" netlify-honeypot="bot-field" role="tabpanel" aria-labelledby="ctab-call" hidden style="display: flex; flex-direction: column; gap: 22px">
+<form id="pane-call" name="rappel" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field" role="tabpanel" aria-labelledby="ctab-call" hidden style="display: flex; flex-direction: column; gap: 22px">
 <input type="hidden" name="form-name" value="rappel">
 <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
 <input type="hidden" name="jour" id="jour" value="Ven 18 déc.">
@@ -320,6 +320,12 @@
 </div>
 </section>
 
+<dialog id="form-dialog" aria-labelledby="fd-title" aria-describedby="fd-text">
+<div class="fd-icon" aria-hidden="true"><svg class="fd-ok" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><svg class="fd-ko" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"></path></svg></div>
+<h2 id="fd-title">Demande envoyée</h2>
+<p id="fd-text"></p>
+<button type="button" id="fd-close" class="btn">Fermer</button>
+</dialog>
 <footer style="border-top: 1px solid #ECEAE4; padding: 32px 28px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6B716D">
 <span>© 2026 Agence Zébu — Agence web à Nice</span>
